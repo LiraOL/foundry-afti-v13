@@ -163,7 +163,7 @@ export async function trigger(behavior, token, { detected = false, userId = null
   }
   await runActions(behavior, token, sys.actions, { userId });
   if (sys.kind === "pass") {
-    if (token.rendered && token.object?.movementAnimationPromise) await game.raceWithWindowHidden(token.object.movementAnimationPromise);
+    if (token.rendered && token.object?.movementAnimationPromise) await AFTI.core.compat.animated(token.object.movementAnimationPromise);
     [token] = await AFTI.core.travel(sys.party ? AFTI.core.companions(token) : [token], destination(behavior), { userId });
   }
   Hooks.callAll("afti.binteract.triggered", behavior, token);

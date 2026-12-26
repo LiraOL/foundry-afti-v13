@@ -196,7 +196,7 @@ export async function gmUse({ target, token, roll = null, userId, free = false }
 /** Restablece un objeto: sin usar, palanca arriba, detecciones olvidadas. */
 export async function reset(doc) {
   doc = typeof doc === "string" ? await fromUuid(doc) : (doc.document ?? doc);
-  const clean = { [`flags.${MODULE_ID}.detectedBy`]: [], ...(doc.getFlag(MODULE_ID, "tried") ? { [`flags.${MODULE_ID}.tried`]: new foundry.data.operators.ForcedDeletion() } : {}) };
+  const clean = { [`flags.${MODULE_ID}.detectedBy`]: [], ...(doc.getFlag(MODULE_ID, "tried") ? AFTI.core.compat.remove(`flags.${MODULE_ID}.tried`) : {}) };
   if (doc.documentName === "RegionBehavior") return doc.update({ disabled: false, ...clean, [`flags.${MODULE_ID}.passBy`]: [] });
   return doc.update({ [`flags.${MODULE_ID}.used`]: false, [`flags.${MODULE_ID}.disarmed`]: false, [`flags.${MODULE_ID}.state`]: "up", [`flags.${MODULE_ID}.unlocked`]: false, ...clean }, stamp());
 }

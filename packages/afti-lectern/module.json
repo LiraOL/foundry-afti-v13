@@ -4,7 +4,7 @@
   "description": "Libros que se leen como libros de verdad (escritos en Foundry o en PDF), estanterías en el mapa y un diario en la ficha para escribir, dibujar y pegar imágenes.",
   "version": "1.0.0",
   "compatibility": {
-    "minimum": "14",
+    "minimum": "13.351",
     "verified": "14.367"
   },
   "authors": [
@@ -35,7 +35,7 @@
       {
         "id": "afti-core",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-core.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-core.json"
       }
     ],
     "systems": [
@@ -51,29 +51,28 @@
       {
         "id": "afti-wlight",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-wlight.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-wlight.json"
       },
       {
         "id": "afti-talkto",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-talkto.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-talkto.json"
       },
       {
         "id": "afti-shopy",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-shopy.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-shopy.json"
       },
       {
         "type": "module",
         "id": "polyglot",
-        "manifest": "https://github.com/mclemente/fvtt-module-polyglot/releases/latest/download/module.json",
         "reason": "Libros y diarios escritos en distintos idiomas."
       }
     ]
   },
-  "url": "https://github.com/LiraOL/foundry-afti",
-  "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-lectern.json",
-  "download": "https://github.com/LiraOL/foundry-afti/releases/download/v1.0.0/afti-lectern.zip",
+  "url": "https://github.com/LiraOL/foundry-afti-v13",
+  "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-lectern.json",
+  "download": "https://github.com/LiraOL/foundry-afti-v13/releases/download/v1.0.0/afti-lectern.zip",
   "flags": {
     "afti": {
       "key": "lectern",

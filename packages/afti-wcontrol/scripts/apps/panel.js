@@ -6,6 +6,7 @@ import { SectionWindow } from "./section-window.js";
 
 const { ApplicationV2, HandlebarsApplicationMixin } = foundry.applications.api;
 const L = k => game.i18n.localize(k);
+const canDetach = "detachWindow" in ApplicationV2.prototype;        // solo la 14 lleva una ventana a otro monitor
 
 /**
  * Panel a pantalla completa para tablet. Muestra las secciones registradas con
@@ -63,7 +64,8 @@ export class ControlPanel extends HandlebarsApplicationMixin(ApplicationV2) {
     return {
       fixed: lay.fixed, cols: lay.cols, columns: fixed && visible.length ? columns(visible, lay) : null,
       arranging: this.arranging, layouts: layouts().map(l => l.name),
-      sections, visible, focused: this.focused, detached: !!this.window.windowId,
+      sections, visible, focused: this.focused, detached: !!this.window.windowId, canDetach,
+      popHint: canDetach ? "AFTI.WCONTROL.Pop" : "AFTI.WCONTROL.PopHere",
       allCollapsed: visible.length > 0 && visible.every(s => s.collapsed || s.out),
       paused: game.paused, scale: game.settings.get(MODULE_ID, "scale"),
       sceneName: canvas.scene?.navName || canvas.scene?.name || ""

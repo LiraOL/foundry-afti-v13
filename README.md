@@ -1,8 +1,12 @@
-# Afti Tools
+# Afti Tools para Foundry 13
 
-[![Versión](https://img.shields.io/github/v/release/LiraOL/foundry-afti?label=versi%C3%B3n)](https://github.com/LiraOL/foundry-afti/releases/latest)
-![Foundry VTT v14](https://img.shields.io/badge/Foundry%20VTT-v14-informational)
+[![Versión](https://img.shields.io/github/v/release/LiraOL/foundry-afti-v13?label=versi%C3%B3n)](https://github.com/LiraOL/foundry-afti-v13/releases/latest)
+![Foundry VTT v13](https://img.shields.io/badge/Foundry%20VTT-v13-informational)
 ![D&D 5e 5.3](https://img.shields.io/badge/D%26D%205e-5.3-informational)
+
+> Esta es la variante de Afti Tools para **Foundry 13**, desde la 13.351. Parte de la versión 1.0.0 de [foundry-afti](https://github.com/LiraOL/foundry-afti), que es la que hay que instalar en Foundry 14.
+>
+> Está adaptada con la documentación de la 13 y todavía no se ha probado en una mesa con esa versión. Prueba primero en una copia del mundo y, si algo falla, avisa en [Issues](https://github.com/LiraOL/foundry-afti-v13/issues).
 
 Colección de 21 módulos para [Foundry Virtual Tabletop](https://foundryvtt.com/) que cubren lo que pasa en la mesa entre combate y combate: conversaciones con retratos, tiendas, botín, reputación, el paso del tiempo, la luz, el clima, los viajes, los libros, los secretos y las trampas.
 
@@ -69,8 +73,8 @@ Los módulos son independientes: se activa solo lo que hace falta y, cuando hay 
 
 | | Versión |
 |---|---|
-| Foundry VTT | v14 (verificado con la 14.367) |
-| Sistema D&D 5e | 5.3 o posterior, solo para los módulos que lo indican en la [tabla](#módulos) |
+| Foundry VTT | v13, desde la 13.351. Hay [algunas diferencias](docs/guia.md#en-foundry-13) con la 14. Para Foundry 14, usa [foundry-afti](https://github.com/LiraOL/foundry-afti) |
+| Sistema D&D 5e | 5.3 (la 5.3.3 sirve para la 13.351), solo para los módulos que lo indican en la [tabla](#módulos) |
 | Polyglot | Opcional. Añade los idiomas a las conversaciones de TalkTo y a los libros y diarios de Lectern |
 
 La interfaz está en español y en inglés.
@@ -80,14 +84,16 @@ La interfaz está en español y en inglés.
 En la pantalla de configuración de Foundry, abre **Módulos complementarios → Instalar módulo**, pega esta dirección en **URL del manifiesto** y pulsa **Instalar**:
 
 ```
-https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-gallery.json
+https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-gallery.json
 ```
 
 Se instala la galería **Afti Tools** y Foundry ofrece instalar los demás módulos con ella. Después, activa en el mundo los que quieras usar desde **Gestionar módulos**; la galería muestra cuáles están activos y qué les falta.
 
+**No mezcles las dos variantes.** Los módulos se llaman igual que los de Foundry 14, para que un mundo pueda pasar de una versión a otra sin perder datos. En un mismo Foundry, instala solo una.
+
 **Un solo módulo.** Usa la misma dirección cambiando `afti-gallery` por el identificador del módulo. Foundry instala también sus dependencias.
 
-**Instalación manual.** Descarga el zip del módulo desde [Releases](https://github.com/LiraOL/foundry-afti/releases) y descomprímelo en `Data/modules/<id>/`.
+**Instalación manual.** Descarga el zip del módulo desde [Releases](https://github.com/LiraOL/foundry-afti-v13/releases) y descomprímelo en `Data/modules/<id>/`.
 
 **Actualizaciones.** Se reciben con **Buscar actualizaciones**, como en cualquier otro módulo. Los cambios de cada versión están en [CHANGELOG.md](CHANGELOG.md).
 
@@ -171,7 +177,7 @@ sh tools/check.sh                 # comprobaciones (necesita Node)
 
 Las decisiones de diseño, el estado de las pruebas y los pasos para publicar una versión están en [docs/desarrollo.md](docs/desarrollo.md).
 
-Los errores y las propuestas se reciben en [Issues](https://github.com/LiraOL/foundry-afti/issues). Para un error, indica la versión de Foundry, la del sistema y los demás módulos activos.
+Los errores y las propuestas se reciben en [Issues](https://github.com/LiraOL/foundry-afti-v13/issues). Para un error, indica la versión de Foundry, la del sistema y los demás módulos activos.
 
 ## Créditos y licencia
 

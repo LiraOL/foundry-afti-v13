@@ -128,7 +128,7 @@ export class InteractConfig extends ApplicationV2 {
   }
 
   static async #onRemove() {
-    await this.tile.update({ [`flags.${MODULE_ID}`]: new foundry.data.operators.ForcedDeletion() });
+    await this.tile.update(AFTI.core.compat.remove(`flags.${MODULE_ID}`));
     this.close();
   }
 }

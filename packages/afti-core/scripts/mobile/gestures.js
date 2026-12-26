@@ -35,7 +35,7 @@ const spread = () => {
 /*  Colocar la zona de un conjuro                                      */
 /* ------------------------------------------------------------------ */
 
-const placingNow = () => !!(canvas?.regions?._placementContext || canvas?.tokens?._placementContext || (typeof view()?.onwheel === "function" && canvas.templates?.preview?.children.length));
+const placingNow = () => !!(canvas?.regions?._placementContext || canvas?.tokens?._placementContext || (typeof view()?.onwheel === "function" && (canvas.templates?.preview?.children.length || canvas.tokens?.preview?.children.length)));
 let placing = false, spot = null;
 
 /** Foundry y D&D 5e colocan las zonas con el ratón: se imita uno en el punto que marca el dedo. */

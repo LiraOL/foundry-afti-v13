@@ -65,7 +65,7 @@ export async function save(scene) {
   unsaved.set(scene.id, 0);
   const now = A.runsIn(scene), gone = Object.keys(scene.flags?.[MODULE_ID]?.runs ?? {}).filter(id => !(id in now));
   const data = Object.fromEntries(Object.entries(now).map(([id, r]) => [id, { errand: null, ...foundry.utils.deepClone(r) }]));
-  for (const id of gone) data[id] = new foundry.data.operators.ForcedDeletion();
+  for (const id of gone) Object.assign(data, AFTI.core.compat.remove(id));
   if (Object.keys(data).length) await scene.update({ [`flags.${MODULE_ID}.runs`]: data }, { ...stamp(), render: false });
 }
 

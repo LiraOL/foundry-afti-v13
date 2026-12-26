@@ -478,7 +478,8 @@ async function sayAs(actor, text, { language = Lang.current(actor), volume: vol 
     content: AFTI.core.utils.escape(text),
     speaker: ChatMessage.implementation.getSpeaker({ actor, token: tokenDocOf(actor.uuid), alias: talkData(actor).displayName }),
     style: CONST.CHAT_MESSAGE_STYLES.IC,
-    ...(language ? { flags: { polyglot: { language } } } : {})
+    // El Polyglot de la 13 pone el idioma del selector del chat, salvo que el mensaje diga otro en «lang».
+    ...(language ? { flags: { polyglot: { language } }, ...(AFTI.core.compat.V14 ? {} : { lang: language }) } : {})
   }, { chatBubble: true, ...(vol ? { afti: { volume: vol } } : {}) });
 }
 
@@ -638,6 +639,7 @@ async function end() {
 /** GM: modo del chat «Público como personaje» mientras habla por alguien (y se restaura después). */
 let previousChatMode = null;
 function chatAsCharacter(on) {
+  if (!game.settings.settings.has("core.messageMode")) return;         // la 13 no tiene ese modo: basta con el hablante
   try {
     const cur = game.settings.get("core", "messageMode");
     if (on && cur !== "ic") { previousChatMode ??= cur; game.settings.set("core", "messageMode", "ic"); }

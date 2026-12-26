@@ -53,11 +53,8 @@ const DAY = 86400;
 
 /** ¿Se acaba con un descanso largo? Lo que dura 24 h o menos (o hasta un momento del combate). Lo que no tiene duración se queda. */
 function endsWithRest(effect) {
-  if (!effect.isTemporary) return false;
-  const d = effect.duration ?? {};
-  if (!Number.isFinite(d.value)) return true;               // solo «hasta el final del turno» y similares
-  const s = Number(d.seconds);
-  return Number.isFinite(s) && s <= DAY;
+  const s = AFTI.core.compat.secondsOf(effect);
+  return s === null || s <= DAY;               // null: solo «hasta el final del turno» y similares
 }
 
 /** Tras un descanso largo (desde W.Clock o desde la ficha), quita esos efectos. Lo hace el cliente que descansa. */

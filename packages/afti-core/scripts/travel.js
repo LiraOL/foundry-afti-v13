@@ -4,6 +4,7 @@
  */
 import { pickPoint } from "./map-tools.js";
 import { partyOf } from "./parties.js";
+import { batch } from "./compat.js";
 
 const L = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 const stamp = () => ({ afti: { source: "afti-core" } });       // uno nuevo cada vez: Foundry escribe en el objeto que recibe
@@ -81,7 +82,7 @@ export async function travel(tokens, place, { userId = null } = {}) {
   if (stale.length) ops.push({ action: "delete", documentName: "Token", ids: stale.map(t => t.id), parent: dest, ...stamp() });
   if (create.length) ops.push({ action: "create", documentName: "Token", parent: dest, data: create, keepId: true, ...stamp() });
   for (const [scene, replacements] of remove) ops.push({ action: "delete", documentName: "Token", ids: Object.keys(replacements), parent: scene, replacements, ...stamp() });
-  if (ops.length) await foundry.documents.modifyBatch(ops);
+  await batch(ops);
   const arrived = tokens.map(t => { const r = out.get(t); return typeof r === "string" ? dest.tokens.get(r) : r; }).filter(Boolean);
 
   // Van detrás quien lo ha provocado y los dueños que no tienen otro personaje en la escena de la que salen.

@@ -54,7 +54,8 @@ export function darkSight(tokenDoc) {
 
 /** Visión nocturna de un token en el mapa, o null si ahora ve con su configuración normal. */
 function nightSight(token) {
-  return isNight(token.document.getVisionOrigin?.() ?? token.center) ? darkSight(token.document) : null;
+  const { x, y } = token.center;
+  return isNight(token.document.getVisionOrigin?.() ?? { x, y, elevation: token.document.elevation }) ? darkSight(token.document) : null;
 }
 
 const same = (a, b) => a?.range === b?.range && a?.gray === b?.gray;

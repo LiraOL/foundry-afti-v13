@@ -1,13 +1,14 @@
 # Metadatos de los 21 módulos de Afti Tools. Fuente única para module.json y catalog.json.
 GITHUB_USER = "LiraOL"   # cuenta donde se publica; los manifiestos apuntan a ella
-REPO = f"https://github.com/{GITHUB_USER}/foundry-afti"
+REPO = f"https://github.com/{GITHUB_USER}/foundry-afti-v13"   # variante para Foundry 13 de foundry-afti
 AUTHOR = "Xia"
 VERSION = "1.0.0"
-FOUNDRY_MIN = "14"
-FOUNDRY_VERIFIED = "14.367"
+FOUNDRY_MIN = "13.351"      # lo que cambia entre la 13 y la 14 está en afti-core/scripts/compat.js
+FOUNDRY_VERIFIED = "14.367" # donde se ha probado; al ser posterior, la 13 también lo acepta
 DND5E = {"id": "dnd5e", "type": "system", "compatibility": {"minimum": "5.3.0"}}
 
-# recommends: módulos de esta colección. external: módulos de otros autores, también opcionales.
+# recommends: módulos de esta colección. external: módulos de otros autores, también opcionales y sin enlace:
+# así Foundry busca en su lista la versión que toca (Polyglot tiene una para la 13 y otra para la 14).
 MODULES = [
     dict(id="afti-core", key="core", name="Núcleo", code="CORE", category="control",
          description="Núcleo de Afti Tools: permisos, comunicación entre clientes, acciones, audio, estilos comunes e interfaz para móvil.",
@@ -21,7 +22,7 @@ MODULES = [
     dict(id="afti-talkto", key="talkto", name="TalkTo", code="TLK", category="rol",
          description="Conversaciones con retratos grandes, poses, globos en el mapa e idiomas.",
          requires=[], dnd5e=False, recommends=["afti-shopy", "afti-rep"],
-         external=[dict(id="polyglot", manifest="https://github.com/mclemente/fvtt-module-polyglot/releases/latest/download/module.json",
+         external=[dict(id="polyglot",
                         reason="Idiomas en las conversaciones de TalkTo.")]),
     dict(id="afti-shopy", key="shopy", name="Shopy", code="SHP", category="economia",
          description="Tiendas visuales en NPC: inventario, carrito, compra segura y venta.",
@@ -61,7 +62,7 @@ MODULES = [
     dict(id="afti-lectern", key="lectern", name="Lectern", code="LEC", category="rol",
          description="Libros que se leen como libros de verdad (escritos en Foundry o en PDF), estanterías en el mapa y un diario en la ficha para escribir, dibujar y pegar imágenes.",
          requires=[], dnd5e=True, recommends=["afti-wlight", "afti-talkto", "afti-shopy"],
-         external=[dict(id="polyglot", manifest="https://github.com/mclemente/fvtt-module-polyglot/releases/latest/download/module.json",
+         external=[dict(id="polyglot",
                         reason="Libros y diarios escritos en distintos idiomas.")],
          documentTypes={"RegionBehavior": {"shelf": {}}}),
     dict(id="afti-tak", key="tak", name="Tak", code="TAK", category="rol",

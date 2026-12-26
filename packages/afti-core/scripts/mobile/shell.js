@@ -108,7 +108,7 @@ export function openSide(tab) {
 
 /** Botón de enviar junto a la caja del chat: hay teclados de móvil cuyo «Intro» no manda el mensaje. */
 function sendButton() {
-  const form = document.querySelector("#chat .chat-form");
+  const form = document.querySelector("#chat .chat-form") ?? document.querySelector("#chat #chat-message")?.parentElement;
   if (!form || form.querySelector(".am-send")) return;
   const b = document.createElement("button");
   b.type = "button";
@@ -116,8 +116,12 @@ function sendButton() {
   b.setAttribute("aria-label", L("Send"));
   b.innerHTML = `<i class="fa-solid fa-paper-plane"></i>`;
   b.addEventListener("pointerdown", ev => ev.preventDefault());       // sin esto se cierra el teclado
-  b.addEventListener("click", () => form.querySelector("#chat-message .ProseMirror, #chat-message [contenteditable=true]")
-    ?.dispatchEvent(new KeyboardEvent("keydown", { key: "Enter", bubbles: true, cancelable: true })));      // sin keyCode: el editor descarta el 13 en Android
+  b.addEventListener("click", () => {
+    const enter = { key: "Enter", bubbles: true, cancelable: true };      // sin keyCode: el editor descarta el 13 en Android
+    const editor = form.querySelector("#chat-message .ProseMirror, #chat-message [contenteditable=true]");
+    if (editor) editor.dispatchEvent(new KeyboardEvent("keydown", enter));
+    else form.querySelector("#chat-message")?.dispatchEvent(new KeyboardEvent("keydown", { ...enter, code: "Enter" }));      // la 13: un cuadro de texto normal
+  });
   form.append(b);
 }
 

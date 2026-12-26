@@ -34,7 +34,7 @@ jobs:
       - name: Crear la release
         uses: softprops/action-gh-release@v2
         with:
-          name: Afti Tools ${{ github.ref_name }}
+          name: Afti Tools para Foundry 13 · ${{ github.ref_name }}
           files: |
             dist/*.zip
             dist/*.json

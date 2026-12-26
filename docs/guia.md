@@ -304,7 +304,7 @@ El jugador pulsa la trampa y elige en el menú. Si está lejos, se le pide que s
 
 ## W.Control
 
-Las secciones se ordenan arrastrándolas por el asa o por su nombre, y se pliegan con un clic en el nombre. El botón de la ventana saca una sección, o el panel entero, a una ventana aparte para otro monitor; *Volver a traer* la devuelve. Cada dispositivo recuerda su orden y lo que tiene plegado.
+Las secciones se ordenan arrastrándolas por el asa o por su nombre, y se pliegan con un clic en el nombre. El botón de la ventana saca una sección, o el panel entero, a una ventana aparte para otro monitor; *Volver a traer* la devuelve. En Foundry 13 la sección se abre en una ventana normal, dentro de Foundry. Cada dispositivo recuerda su orden y lo que tiene plegado.
 
 **Fijar en columnas.** Con la chincheta, cada sección se queda en su columna y nada cambia de sitio al abrir o cerrar las demás. Se arrastran de una columna a otra, y el borde de abajo cambia su alto. El botón *Disposición* elige el número de columnas y guarda disposiciones con nombre, por ejemplo una para el combate y otra para la ciudad.
 
@@ -336,3 +336,17 @@ El GM recibe un aviso con sonido cuando alguien se pone en amarillo o en rojo, y
 - `/voto ¿Por dónde vamos? | El puente | El bosque | Nos volvemos` pone opciones propias, hasta ocho.
 
 Se abre una ventana a todos, y queda en el chat. Se ve quién ha votado cada cosa y quién falta. El voto se cambia o se quita pulsando otra vez, hasta que termina quien la empezó o el GM. Si hay empate, lo dice. En los ajustes, cada jugador puede quitar la ventana y votar solo desde el chat. Para votar tiene que haber un GM conectado.
+
+## En Foundry 13
+
+Los módulos valen desde la 13.351 y hacen lo mismo que en la 14, menos lo que depende de algo que la 13 no tiene:
+
+| | En la 13 |
+|---|---|
+| W.Control | Las secciones se abren en ventanas normales de Foundry: no se pueden llevar a otro monitor. El panel entero no se saca. |
+| Niveles de escena | No existen, así que no hay suelos ni techos que paren a quien vuela o trepa desde el móvil. |
+| B.Fog | No sale la opción de niebla compartida. |
+| TalkTo | *Hablar como* no cambia solo el modo del chat. |
+| Polyglot | Foundry instala la versión para la 13. |
+
+**Al pasar un mundo de la 13 a la 14,** instala los módulos de [foundry-afti](https://github.com/LiraOL/foundry-afti) encima de estos: se llaman igual y guardan los mismos datos. Conviene hacer antes una copia del mundo, como con cualquier cambio de versión.

@@ -28,7 +28,7 @@ def module_json(m):
     version = m.get("version", VERSION)
     data = {
         "id": mid,
-        "title": f"Afti Tools · {m['name']}" if mid != "afti-gallery" else "Afti Tools",
+        "title": f"Afti Tools · {m['name']}" if mid != "afti-gallery" else "Afti Tools (Foundry 13)",
         "description": m["description"],
         "version": version,
         "compatibility": {"minimum": FOUNDRY_MIN, "verified": FOUNDRY_VERIFIED},

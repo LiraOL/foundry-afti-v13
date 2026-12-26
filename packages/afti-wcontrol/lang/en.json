@@ -27,6 +27,7 @@
   "AFTI.WCONTROL.CollapseAll": "Collapse all",
   "AFTI.WCONTROL.ExpandAll": "Expand all",
   "AFTI.WCONTROL.Pop": "Move to another window (for another monitor)",
+  "AFTI.WCONTROL.PopHere": "Open in its own window",
   "AFTI.WCONTROL.PopPanel": "Move W.Control to another window (for another monitor)",
   "AFTI.WCONTROL.PopBack": "Bring back",
   "AFTI.WCONTROL.IsOut": "It is in another window.",

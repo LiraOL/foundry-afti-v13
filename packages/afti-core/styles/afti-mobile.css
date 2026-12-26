@@ -276,11 +276,12 @@
 .afti-mobile #sidebar :is(.chat-scroll, .directory-list) { scrollbar-width: none; overscroll-behavior: contain; }
 .afti-mobile #sidebar .chat-form { padding-inline: 0; }
 .afti-mobile #sidebar #chat-controls { display: flex; align-items: center; }
-.afti-mobile #sidebar #message-modes button { width: 40px; height: 44px; font-size: 1rem; }
+.afti-mobile #sidebar :is(#message-modes, #roll-privacy) button { width: 40px; height: 44px; font-size: 1rem; }
 .afti-mobile #sidebar #chat-message { flex: 0 0 auto; min-height: 52px; max-height: 96px; height: auto !important; width: calc(100% - 56px); }
 .afti-mobile #chat-message .menu-container { display: none; }
 .am-send { display: none; }
-.afti-mobile #chat .chat-form .am-send { display: grid; place-content: center; position: absolute; right: 2px; bottom: 2px; width: 48px; height: 48px; min-height: 0; margin: 0; padding: 0; border: none; border-radius: 10px; background: var(--am-gold); color: #1d1406; font-size: 1.1rem; }
+.afti-mobile #chat :has(> .am-send) { position: relative; }
+.afti-mobile #chat .am-send { display: grid; place-content: center; position: absolute; right: 2px; bottom: 2px; width: 48px; height: 48px; min-height: 0; margin: 0; padding: 0; border: none; border-radius: 10px; background: var(--am-gold); color: #1d1406; font-size: 1.1rem; }
 /* Al saltar una tarjeta sobre el mapa basta con el título y los botones; el texto está en el chat */
 .afti-mobile #chat-notifications .message :is(.card-header .details, .card-header .fa-chevron-down, .card-footer, .supplement, [data-action=consumeResource], [data-action=refundResource], [data-action=placeTemplate]) { display: none; }
 .afti-mobile #chat-notifications .message .card-buttons button { min-height: 44px; font-size: 1rem; }

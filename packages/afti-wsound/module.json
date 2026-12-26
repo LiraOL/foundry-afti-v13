@@ -4,7 +4,7 @@
   "description": "Música y ambiente automáticos según escena, zona, hora, clima y combate.",
   "version": "1.0.0",
   "compatibility": {
-    "minimum": "14",
+    "minimum": "13.351",
     "verified": "14.367"
   },
   "authors": [
@@ -35,25 +35,25 @@
       {
         "id": "afti-core",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-core.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-core.json"
       }
     ],
     "recommends": [
       {
         "id": "afti-wclock",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-wclock.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-wclock.json"
       },
       {
         "id": "afti-wweather",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-wweather.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-wweather.json"
       }
     ]
   },
-  "url": "https://github.com/LiraOL/foundry-afti",
-  "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-wsound.json",
-  "download": "https://github.com/LiraOL/foundry-afti/releases/download/v1.0.0/afti-wsound.zip",
+  "url": "https://github.com/LiraOL/foundry-afti-v13",
+  "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-wsound.json",
+  "download": "https://github.com/LiraOL/foundry-afti-v13/releases/download/v1.0.0/afti-wsound.zip",
   "flags": {
     "afti": {
       "key": "wsound",

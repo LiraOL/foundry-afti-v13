@@ -131,7 +131,7 @@ function checkPassive() {
     for (const t of mine) {
       const key = `${e.doc.uuid}|${t.actor.id}`;
       if (asked.has(key) || passiveOf(t.actor) < e.dc || e.isFound(t.actor) || !reachable(t, e, range)) continue;
-      if (!canvas.visibility.testVisibility(e.points, { tolerance: 4 })) continue;       // a oscuras no se ve
+      if (!e.points.some(p => canvas.visibility.testVisibility(p, { tolerance: 4 }))) continue;       // a oscuras no se ve
       asked.add(key);
       AFTI.core.askGM(`${MODULE_ID}.noticed`, { uuid: e.doc.uuid, token: t.document.uuid })
         .then(r => { if (r?.ok) setTimeout(() => asked.delete(key), 2000); })          // si lo vuelven a esconder, cuenta otra vez

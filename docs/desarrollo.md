@@ -1,6 +1,7 @@
 # Desarrollo
 
 - [Publicar una versión](#publicar-una-versión)
+- [Foundry 13 y 14](#foundry-13-y-14)
 - [Decisiones de diseño](#decisiones-de-diseño)
 - [Estado de las pruebas](#estado-de-las-pruebas)
 - [Limitaciones conocidas](#limitaciones-conocidas)
@@ -14,6 +15,21 @@
 El flujo `.github/workflows/release.yml` crea la release con los 21 zip, sus manifiestos y `catalog.json`. Cada versión publica todos los módulos juntos, y los manifiestos apuntan a `releases/latest`.
 
 `tools/modules_meta.py` es la única fuente de nombres, versión y dependencias: los `module.json` y `catalog.json` se generan a partir de él. `tools/covers.py` dibuja las portadas de la galería y `tools/effects.py` genera los sonidos de los eventos.
+
+## Foundry 13 y 14
+
+Este repositorio parte de la 1.0.0 de [foundry-afti](https://github.com/LiraOL/foundry-afti), que es solo para la 14, y lleva sus propias versiones. El código funciona en las dos. Lo que cambia de una a otra está en `packages/afti-core/scripts/compat.js`, que los demás módulos usan como `AFTI.core.compat`:
+
+| Función | Para qué |
+|---|---|
+| `remove(ruta)`, `replace(ruta, valor)` | Quitar o sustituir un dato guardado: operadores en la 14, claves `-=` y `==` en la 13. |
+| `touched(cambios, ruta)` | Saber en un `updateX` si se tocó una ruta, también cuando se ha borrado. |
+| `lasting(segundos)`, `secondsOf(efecto)` | Duración de un efecto. |
+| `menuEntry({ label, icon, visible, run })` | Entradas de los menús contextuales. |
+| `gmOnly()` | Tiradas que solo ve el GM. |
+| `batch(lista)` | Varias operaciones juntas; en la 13 van una detrás de otra. |
+
+Al traer cambios de foundry-afti, comprobar en la [documentación de la 13](https://foundryvtt.com/api/v13/) que existe allí lo que usan. Los `external` de `modules_meta.py` van sin `manifest`: así Foundry elige la versión de ese módulo que sirve para la suya.
 
 ## Decisiones de diseño
 
@@ -116,6 +132,11 @@ Foundry escribe en el objeto de opciones que recibe `update`, `createEmbeddedDoc
 - *Tak:* reglas comprobadas contra los recuentos publicados de jugadas posibles (5×5, 4 de profundidad) y con partidas al azar. En Foundry, dos jugadores con GM y sin él, contra el ordenador, contra un PNJ, dos personas en la misma pantalla, y mirar una partida ajena; con ratón, con teclado y en tamaño de teléfono. Camino, rendirse, tablas, deshacer, revancha, anular y borrar el mensaje; apuestas entre jugadores y con un PNJ; *¡Tak!* automático y a mano; recargar a mitad de partida; el GM juega por un PNJ. La acción *Jugar a Tak* de los eventos y la sección de W.Control.
 - *Objetos misteriosos:* usarlo como jugador en la ficha y en el móvil, ponérselo, atacar con él, revelarlo el GM, *Usar sin revelar*, intento de identificarlo como jugador; en un cofre, en una tienda (con copia desde el compendio) y dentro de una mochila; que no se junte con el identificado.
 - *Shopy:* idioma del tendero al comprar y al vender, nota para el jugador; porcentaje por tienda para desconfiado, amistoso y aliado, tabla de Rep si está vacío; hostil no vende; tope de lo que paga.
+
+**Foundry 13**
+
+- Comprobado: todo lo que usan los módulos, contra la documentación de la 13. Las ramas de la 13 de `compat.js` se han ejecutado en la 14, que aún entiende la forma antigua: botín, objetos misteriosos, tiendas, puertas, trampas, rutinas, luz, niebla, efectos y descanso, viajes entre escenas, tablas, menús y ventanas. El botón de enviar del móvil, con un cuadro de texto normal.
+- **Sin probar en una 13 de verdad:** el dibujo de la niebla recordada (si el de la 13 fuera distinto, se queda el de Foundry y avisa en la consola), la posición de las losetas, los idiomas con Polyglot 2.8.3 y el aspecto de la interfaz para móvil.
 
 **Pendiente de probar en Foundry**
 

@@ -1,5 +1,14 @@
 # Cambios
 
+## 1.0.0 para Foundry 13 — 2026-12-26
+
+Primera versión de esta variante. Tiene lo mismo que la 1.0.0 de [foundry-afti](https://github.com/LiraOL/foundry-afti), adaptado a Foundry 13.
+
+- **Foundry 13:** los 21 módulos se pueden usar desde la 13.351. Están adaptados con la documentación de la 13 y todavía no se han probado en una mesa con esa versión: si algo falla, se agradece un aviso. La guía explica [qué cambia en la 13](docs/guia.md#en-foundry-13).
+- **Polyglot:** Foundry instala la versión que corresponde a la suya.
+
+Lo que sigue es el historial de foundry-afti, para Foundry 14, hasta la versión de la que parte esta.
+
 ## 1.0.0 — 2026-12-26
 
 ### Tak, módulo nuevo

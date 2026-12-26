@@ -5,7 +5,7 @@
         <button type="button" class="afti-wcontrol-name" data-action="collapse" aria-expanded="{{#if collapsed}}false{{else}}true{{/if}}" title="{{localize "AFTI.WCONTROL.Collapse"}}">
           <i class="{{icon}}"></i> <span>{{label}}</span> <i class="fa-solid fa-chevron-down afti-wcontrol-caret"></i>
         </button>
-        {{#unless out}}<button type="button" class="afti-btn small" data-nodrag data-action="popSection" title="{{localize "AFTI.WCONTROL.Pop"}}"><i class="fa-solid fa-up-right-from-square"></i></button>{{/unless}}
+        {{#unless out}}<button type="button" class="afti-btn small" data-nodrag data-action="popSection" title="{{localize @root.popHint}}"><i class="fa-solid fa-up-right-from-square"></i></button>{{/unless}}
         <button type="button" class="afti-btn small" data-nodrag data-action="focus" title="{{localize "AFTI.WCONTROL.Focus"}}">
           <i class="fa-solid {{#if focused}}fa-compress{{else}}fa-expand{{/if}}"></i>
         </button>
@@ -36,7 +36,7 @@
     <button type="button" class="afti-btn {{#if fixed}}active{{/if}}" data-action="fix" aria-pressed="{{#if fixed}}true{{else}}false{{/if}}" title="{{localize "AFTI.WCONTROL.Fix"}}"><i class="fa-solid fa-thumbtack"></i></button>
     <button type="button" class="afti-btn {{#if arranging}}active{{/if}}" data-action="arrange" title="{{localize "AFTI.WCONTROL.Arrange"}}"><i class="fa-solid fa-table-columns"></i></button>
     <button type="button" class="afti-btn" data-action="collapseAll" data-on="{{#if allCollapsed}}false{{else}}true{{/if}}" title="{{#if allCollapsed}}{{localize "AFTI.WCONTROL.ExpandAll"}}{{else}}{{localize "AFTI.WCONTROL.CollapseAll"}}{{/if}}"><i class="fa-solid {{#if allCollapsed}}fa-angles-down{{else}}fa-angles-up{{/if}}"></i></button>
-    <button type="button" class="afti-btn {{#if detached}}active{{/if}}" data-action="popPanel" title="{{#if detached}}{{localize "AFTI.WCONTROL.PopBack"}}{{else}}{{localize "AFTI.WCONTROL.PopPanel"}}{{/if}}"><i class="fa-solid {{#if detached}}fa-arrow-right-to-bracket{{else}}fa-up-right-from-square{{/if}}"></i></button>
+    {{#if canDetach}}<button type="button" class="afti-btn {{#if detached}}active{{/if}}" data-action="popPanel" title="{{#if detached}}{{localize "AFTI.WCONTROL.PopBack"}}{{else}}{{localize "AFTI.WCONTROL.PopPanel"}}{{/if}}"><i class="fa-solid {{#if detached}}fa-arrow-right-to-bracket{{else}}fa-up-right-from-square{{/if}}"></i></button>{{/if}}
     <button type="button" class="afti-btn" data-action="closePanel" title="{{localize "AFTI.CORE.Close"}}"><i class="fa-solid fa-xmark"></i></button>
   </header>
   {{#if arranging}}

@@ -8,7 +8,7 @@
       "image": "modules/afti-gallery/assets/core.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-core.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-core.json",
       "requires": []
     },
     {
@@ -19,7 +19,7 @@
       "image": "modules/afti-gallery/assets/gallery.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-gallery.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-gallery.json",
       "requires": [
         "afti-core"
       ]
@@ -32,7 +32,7 @@
       "image": "modules/afti-gallery/assets/wallet.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-wallet.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-wallet.json",
       "requires": [
         "afti-core",
         "dnd5e"
@@ -46,7 +46,7 @@
       "image": "modules/afti-gallery/assets/talkto.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-talkto.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-talkto.json",
       "requires": [
         "afti-core"
       ]
@@ -59,7 +59,7 @@
       "image": "modules/afti-gallery/assets/shopy.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-shopy.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-shopy.json",
       "requires": [
         "afti-core",
         "afti-talkto",
@@ -75,7 +75,7 @@
       "image": "modules/afti-gallery/assets/wclock.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-wclock.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-wclock.json",
       "requires": [
         "afti-core"
       ]
@@ -88,7 +88,7 @@
       "image": "modules/afti-gallery/assets/wcontrol.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-wcontrol.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-wcontrol.json",
       "requires": [
         "afti-core"
       ]
@@ -101,7 +101,7 @@
       "image": "modules/afti-gallery/assets/wlight.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-wlight.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-wlight.json",
       "requires": [
         "afti-core",
         "afti-wclock"
@@ -115,7 +115,7 @@
       "image": "modules/afti-gallery/assets/wweather.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-wweather.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-wweather.json",
       "requires": [
         "afti-core"
       ]
@@ -128,7 +128,7 @@
       "image": "modules/afti-gallery/assets/wsound.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-wsound.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-wsound.json",
       "requires": [
         "afti-core"
       ]
@@ -141,7 +141,7 @@
       "image": "modules/afti-gallery/assets/bfog.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-bfog.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-bfog.json",
       "requires": [
         "afti-core"
       ]
@@ -154,7 +154,7 @@
       "image": "modules/afti-gallery/assets/bhide.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-bhide.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-bhide.json",
       "requires": [
         "afti-core",
         "dnd5e"
@@ -168,7 +168,7 @@
       "image": "modules/afti-gallery/assets/binteract.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-binteract.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-binteract.json",
       "requires": [
         "afti-core",
         "dnd5e"
@@ -182,7 +182,7 @@
       "image": "modules/afti-gallery/assets/loot.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-loot.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-loot.json",
       "requires": [
         "afti-core",
         "afti-wallet",
@@ -197,7 +197,7 @@
       "image": "modules/afti-gallery/assets/rep.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-rep.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-rep.json",
       "requires": [
         "afti-core"
       ]
@@ -210,7 +210,7 @@
       "image": "modules/afti-gallery/assets/lectern.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-lectern.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-lectern.json",
       "requires": [
         "afti-core",
         "dnd5e"
@@ -224,7 +224,7 @@
       "image": "modules/afti-gallery/assets/tak.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-tak.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-tak.json",
       "requires": [
         "afti-core"
       ]
@@ -237,7 +237,7 @@
       "image": "modules/afti-gallery/assets/wauto.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-wauto.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-wauto.json",
       "requires": [
         "afti-core",
         "afti-wclock"
@@ -251,7 +251,7 @@
       "image": "modules/afti-gallery/assets/wtravel.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-wtravel.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-wtravel.json",
       "requires": [
         "afti-core",
         "afti-wclock",
@@ -266,7 +266,7 @@
       "image": "modules/afti-gallery/assets/callgm.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-callgm.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-callgm.json",
       "requires": [
         "afti-core"
       ]
@@ -279,7 +279,7 @@
       "image": "modules/afti-gallery/assets/safety.webp",
       "version": "1.0.0",
       "status": "released",
-      "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-safety.json",
+      "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-safety.json",
       "requires": [
         "afti-core"
       ]

@@ -115,7 +115,7 @@ async function tell(item, shown, { text = true } = {}) {
 export async function reveal(item, options = {}) {
   if (!isMystery(item) || !item.isOwner) return null;
   const shown = item.name, img = flag(item).img || item.img;
-  await item.update({ "system.identified": true, img, [KEY]: new foundry.data.operators.ForcedDeletion() }, { ...stamp(), aftiReveal: true });
+  await item.update({ "system.identified": true, img, ...AFTI.core.compat.remove(KEY) }, { ...stamp(), aftiReveal: true });
   Hooks.callAll("afti.loot.revealed", item, shown);
   return forPlayers(item) ? await tell(item, shown, options) : true;
 }
@@ -211,7 +211,7 @@ export function registerMystery() {
     const { identified, equipped, attuned } = changes.system ?? {};
     if (identified === true && !options.aftiReveal) {
       const shown = item.system.unidentified?.name || item.name, { img } = flag(item);
-      await item.update({ img: img || item.img, [KEY]: new foundry.data.operators.ForcedDeletion() }, stamp());
+      await item.update({ img: img || item.img, ...AFTI.core.compat.remove(KEY) }, stamp());
       if (forPlayers(item)) await tell(item, shown);
     } else if ((equipped === true || attuned === true) && flag(item).when === "equip" && forPlayers(item)) await reveal(item);
   });

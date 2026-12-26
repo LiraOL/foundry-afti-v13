@@ -113,11 +113,11 @@ Hooks.on("renderJournalDirectory", (app, element) => {
 
 Hooks.on("getJournalEntryContextOptions", (app, options) => {
   const entryOf = li => game.journal.get(li.closest("[data-entry-id]")?.dataset.entryId);
-  options.push(
-    { label: "AFTI.LECTERN.MakeBook", icon: "fa-solid fa-book", visible: li => game.user.isGM && !isBook(entryOf(li)), onClick: (ev, li) => makeBook(entryOf(li)).then(e => BookEditor.edit(e)) },
-    { label: "AFTI.LECTERN.EditBook", icon: "fa-solid fa-book", visible: li => game.user.isGM && isBook(entryOf(li)), onClick: (ev, li) => BookEditor.edit(entryOf(li)) },
-    { label: "AFTI.LECTERN.ReadAsBook", icon: "fa-solid fa-book-open", visible: li => isBook(entryOf(li)), onClick: (ev, li) => readBook(entryOf(li).uuid) }
-  );
+  options.push(...[
+    { label: "AFTI.LECTERN.MakeBook", icon: "fa-solid fa-book", visible: li => game.user.isGM && !isBook(entryOf(li)), run: li => makeBook(entryOf(li)).then(e => BookEditor.edit(e)) },
+    { label: "AFTI.LECTERN.EditBook", icon: "fa-solid fa-book", visible: li => game.user.isGM && isBook(entryOf(li)), run: li => BookEditor.edit(entryOf(li)) },
+    { label: "AFTI.LECTERN.ReadAsBook", icon: "fa-solid fa-book-open", visible: li => isBook(entryOf(li)), run: li => readBook(entryOf(li).uuid) }
+  ].map(AFTI.core.compat.menuEntry));
 });
 
 Hooks.on("getHeaderControlsJournalEntrySheet", (app, controls) => {

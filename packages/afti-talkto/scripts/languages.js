@@ -6,9 +6,10 @@
 const MODULE_ID = "afti-talkto";
 const L = (k, d) => (d ? game.i18n.format(k, d) : game.i18n.localize(k));
 const poly = () => game.polyglot;
+const provider = () => poly()?.provider ?? poly()?.languageProvider;        // el segundo nombre es el de Polyglot para Foundry 13
 const setting = () => game.settings.get(MODULE_ID, "languageSpells");
 
-export const active = () => !!(game.modules.get("polyglot")?.active && poly()?.provider?.languages);
+export const active = () => !!(game.modules.get("polyglot")?.active && provider()?.languages);
 
 /** Magia y rasgos de idiomas. `heard`: además, a quien los tiene lo entiende todo el mundo. */
 const MAGIC = [
@@ -43,8 +44,8 @@ export function magic(actor) {
 
 /** Idiomas especiales de Polyglot (los que sirven para entenderlos todos): no se hablan. */
 const special = () => ["omniglot", "comprehendLanguages", "truespeech"].map(k => { try { return poly()[k]; } catch { return ""; } }).filter(Boolean);
-const all = () => Object.keys(poly().provider.languages).filter(l => !special().includes(l));
-export const label = id => poly()?.provider?.languages?.[id]?.label || String(id ?? "").capitalize();
+const all = () => Object.keys(provider().languages).filter(l => !special().includes(l));
+export const label = id => provider()?.languages?.[id]?.label || String(id ?? "").capitalize();
 /** Idioma por defecto del mundo (el común). */
 export const common = () => poly().defaultLanguage || "common";
 
@@ -74,7 +75,7 @@ const last = new Map();       // uuid del personaje -> último idioma elegido en
 export function current(actor) {
   if (!active() || !actor) return "";
   const own = actor.flags?.[MODULE_ID]?.language;
-  const mine = known(actor), langs = poly().provider.languages;
+  const mine = known(actor), langs = provider().languages;
   const free = game.user.isGM;
   const pick = [last.get(actor.uuid), own].find(l => l && l in langs && (free || mine.has(l)));
   return pick ?? (mine.has(common()) ? common() : [...mine][0]);
@@ -119,7 +120,7 @@ export async function grant(actor, { id, name, img, origin, duration }) {
   const old = actor.effects.filter(e => e.flags?.[MODULE_ID]?.language === id).map(e => e.id);
   if (old.length) await actor.deleteEmbeddedDocuments("ActiveEffect", old);
   return actor.createEmbeddedDocuments("ActiveEffect", [{
-    name, img, origin, duration: foundry.utils.isEmpty(duration) ? { value: 3600, units: "seconds" } : duration,
+    name, img, origin, duration: foundry.utils.isEmpty(duration) ? AFTI.core.compat.lasting(3600) : duration,
     description: `<p>${L(`AFTI.TALKTO.Lang.Effect.${id}`)}</p>`, transfer: false, flags: { [MODULE_ID]: { language: id } }
   }]);
 }
@@ -187,7 +188,7 @@ export function initLanguages(onChange) {
     const refresh = foundry.utils.debounce(() => {
       try {
         const me = [...listeners()][0];
-        if (me && poly().settings.enableChatFeatures) poly().updateChatMessages(me, { controlled: true, skip: true });
+        if (me && (poly().settings?.enableChatFeatures ?? poly()._enableChatFeatures)) poly().updateChatMessages(me, { controlled: true, skip: true });
       } catch (err) { console.warn("AFTI | TalkTo | Polyglot", err); }
       onChange();
     }, 100);

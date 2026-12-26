@@ -4,7 +4,7 @@
   "description": "Rutinas de NPC y eventos de escena que siguen el reloj del mundo.",
   "version": "1.0.0",
   "compatibility": {
-    "minimum": "14",
+    "minimum": "13.351",
     "verified": "14.367"
   },
   "authors": [
@@ -35,35 +35,35 @@
       {
         "id": "afti-core",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-core.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-core.json"
       },
       {
         "id": "afti-wclock",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-wclock.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-wclock.json"
       }
     ],
     "recommends": [
       {
         "id": "afti-shopy",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-shopy.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-shopy.json"
       },
       {
         "id": "afti-talkto",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-talkto.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-talkto.json"
       },
       {
         "id": "afti-binteract",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-binteract.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-binteract.json"
       }
     ]
   },
-  "url": "https://github.com/LiraOL/foundry-afti",
-  "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-wauto.json",
-  "download": "https://github.com/LiraOL/foundry-afti/releases/download/v1.0.0/afti-wauto.zip",
+  "url": "https://github.com/LiraOL/foundry-afti-v13",
+  "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-wauto.json",
+  "download": "https://github.com/LiraOL/foundry-afti-v13/releases/download/v1.0.0/afti-wauto.zip",
   "flags": {
     "afti": {
       "key": "wauto",

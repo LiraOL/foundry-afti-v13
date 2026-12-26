@@ -333,7 +333,7 @@ export async function makeLootable(doc, { mode } = {}) {
 export async function unmakeLootable(doc) {
   doc = await resolve(doc);
   if (!doc) return null;
-  await doc.update({ [`flags.${MODULE_ID}`]: new foundry.data.operators.ForcedDeletion() }, stamp());
+  await doc.update(AFTI.core.compat.remove(`flags.${MODULE_ID}`), stamp());
   // Un PNJ sería botín automático al morir: se marca como «no» para que el GM pueda quitarlo.
   if (isToken(doc)) await doc.update({ [`flags.${MODULE_ID}.lootable`]: false }, stamp());
   Hooks.callAll("afti.loot.lootable", doc, false);

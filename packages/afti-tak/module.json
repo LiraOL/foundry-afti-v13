@@ -4,7 +4,7 @@
   "description": "El juego de mesa Tak, para dos: contra otro jugador, contra un PNJ o contra el ordenador, con apuestas.",
   "version": "1.0.0",
   "compatibility": {
-    "minimum": "14",
+    "minimum": "13.351",
     "verified": "14.367"
   },
   "authors": [
@@ -35,25 +35,25 @@
       {
         "id": "afti-core",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-core.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-core.json"
       }
     ],
     "recommends": [
       {
         "id": "afti-wallet",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-wallet.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-wallet.json"
       },
       {
         "id": "afti-binteract",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-binteract.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-binteract.json"
       }
     ]
   },
-  "url": "https://github.com/LiraOL/foundry-afti",
-  "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-tak.json",
-  "download": "https://github.com/LiraOL/foundry-afti/releases/download/v1.0.0/afti-tak.zip",
+  "url": "https://github.com/LiraOL/foundry-afti-v13",
+  "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-tak.json",
+  "download": "https://github.com/LiraOL/foundry-afti-v13/releases/download/v1.0.0/afti-tak.zip",
   "flags": {
     "afti": {
       "key": "tak",

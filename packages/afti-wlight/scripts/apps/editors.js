@@ -120,7 +120,7 @@ export class LightEditor extends HandlebarsApplicationMixin(ApplicationV2) {
       color: pr.color || "#ffd27a", alpha: Math.clamp(Number(pr.alpha) || 0.35, 0, 1)
     };
     await this.light.update({
-      [`flags.${MODULE_ID}.schedule`]: schedule ?? new foundry.data.operators.ForcedDeletion(),
+      ...(schedule ? { [`flags.${MODULE_ID}.schedule`]: schedule } : AFTI.core.compat.remove(`flags.${MODULE_ID}.schedule`)),
       [`flags.${MODULE_ID}.projection`]: projection,
       [`flags.${MODULE_ID}.flicker`]: !!fd.flicker
     });

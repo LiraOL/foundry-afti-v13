@@ -13,6 +13,7 @@ import { parties, partyOf } from "./parties.js";
 import { pickItems, dropZone } from "./item-picker.js";
 import { travel, companions, pickPlace, placeName } from "./travel.js";
 import { mobile } from "./mobile/index.js";
+import { compat, V14 } from "./compat.js";
 
 export const MODULE_ID = "afti-core";
 export const SOCKET = `module.${MODULE_ID}`;
@@ -192,6 +193,8 @@ export function createCoreApi() {
       if (debugOn()) console.log(`AFTI | ${id} |`, ...args);
     },
 
+    /** Lo que cambia entre Foundry 13 y 14. */
+    compat,
     utils: createUtils()
   };
   return core;
@@ -278,10 +281,11 @@ function createUtils() {
       const spaces = gridSpaces(path);
       return Math.max(0, spaces - (Math.max(t.document.width, t.document.height) - 1) / 2);
     },
-    /** Rectángulo y centro de una loseta en el mapa. Su posición es la del punto de anclaje (normalmente el centro), no la esquina. */
+    /** Rectángulo y centro de una loseta en el mapa. En la 14 su posición es la del punto de anclaje (normalmente el centro); en la 13, la esquina. */
     tileRect(tile) {
       const d = tile?.document ?? tile;
       const { width, height } = d;
+      if (!V14) return { x: d.x, y: d.y, width, height, center: { x: d.x + width / 2, y: d.y + height / 2 } };
       const a = Math.toRadians(d.rotation ?? 0);
       const ox = (0.5 - (d.texture?.anchorX ?? 0.5)) * width, oy = (0.5 - (d.texture?.anchorY ?? 0.5)) * height;
       const center = { x: d.x + ox * Math.cos(a) - oy * Math.sin(a), y: d.y + ox * Math.sin(a) + oy * Math.cos(a) };

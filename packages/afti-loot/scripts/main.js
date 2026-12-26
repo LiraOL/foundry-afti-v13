@@ -219,9 +219,9 @@ Hooks.once("ready", () => {
 });
 
 Hooks.on("updateToken", (doc, changes) => {
-  if (foundry.utils.hasProperty(changes, `flags.${MODULE_ID}`) || "delta" in changes) refreshSoon();
+  if (AFTI.core.compat.touched(changes, `flags.${MODULE_ID}`) || "delta" in changes) refreshSoon();
 });
-Hooks.on("updateTile", (doc, changes) => { if (foundry.utils.hasProperty(changes, `flags.${MODULE_ID}`)) refreshSoon(); });
+Hooks.on("updateTile", (doc, changes) => { if (AFTI.core.compat.touched(changes, `flags.${MODULE_ID}`)) refreshSoon(); });
 Hooks.on("updateActor", (actor, changes) => {
   if (foundry.utils.hasProperty(changes, "system.currency") || foundry.utils.hasProperty(changes, "system.attributes.hp")) refreshSoon();
 });

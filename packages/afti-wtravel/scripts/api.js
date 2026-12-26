@@ -178,7 +178,7 @@ async function checkEncounter(j) {
     return null;
   }
   let draw = null;
-  if (table) draw = await table.draw({ messageMode: "gm" });
+  if (table) draw = await table.draw(AFTI.core.compat.gmOnly());
   await whisperGM(`<i class="fa-solid fa-skull-crossbones"></i> <strong>${L("AFTI.WTRAVEL.Encounter")}</strong> (${roll.total} ≤ ${chance})${table ? "" : `<br>${L("AFTI.WTRAVEL.NoTable")}`}`);
   j.status = "paused";
   j.log = [...(j.log ?? []), { day: j.day, time: game.time.worldTime, text: L("AFTI.WTRAVEL.LogEncounter") }].slice(-60);

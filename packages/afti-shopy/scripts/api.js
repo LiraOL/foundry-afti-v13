@@ -37,7 +37,7 @@ export function getShop(npc) {
 
 /** Guarda la tienda entera (sustituye: así no quedan restos de datos viejos). */
 export async function saveShop(npc, shop) {
-  await keeper(npc).update({ flags: { [MODULE_ID]: { shop: foundry.data.operators.ForcedReplacement.create(shop) } } }, stamp());
+  await keeper(npc).update({ flags: { [MODULE_ID]: AFTI.core.compat.replace("shop", shop) } }, stamp());
   AFTI.core.broadcast("afti-shopy.changed", { shop: npc.uuid });
 }
 
@@ -53,14 +53,14 @@ export async function setOwn(npc, own) {
   if (!npc.isToken) return;
   if (own) {
     const shop = { ...(getShop(npc) ?? defaultShop(npc)), own: true };
-    await npc.update({ flags: { [MODULE_ID]: { shop: foundry.data.operators.ForcedReplacement.create(shop) } } }, stamp());
+    await npc.update({ flags: { [MODULE_ID]: AFTI.core.compat.replace("shop", shop) } }, stamp());
   } else await dropDelta(npc);
   AFTI.core.broadcast("afti-shopy.changed", { shop: npc.uuid });
 }
 
 /** Quita del token su copia de la tienda: vuelve a verse la de la ficha. */
 async function dropDelta(npc) {
-  await npc.update({ flags: { [MODULE_ID]: { shop: new foundry.data.operators.ForcedDeletion() } } }, stamp());
+  await npc.update({ flags: { [MODULE_ID]: AFTI.core.compat.remove("shop") } }, stamp());
 }
 
 /**

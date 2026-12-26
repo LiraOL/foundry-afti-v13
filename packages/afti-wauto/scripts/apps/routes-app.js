@@ -204,7 +204,7 @@ export class RoutesApp extends ApplicationV2 {
     const events = this.events.filter(e => A.atSec(e.at) !== null)
       .map(e => ({ at: e.at, actions: (e.actions ?? []).filter(a => a?.type) }));
     await this.scene.update({
-      [`flags.${A.MODULE_ID}.routes`]: foundry.data.operators.ForcedReplacement.create(routes),
+      ...AFTI.core.compat.replace(`flags.${A.MODULE_ID}.routes`, routes),
       [`flags.${A.MODULE_ID}.events`]: events
     });
     this.dirty = false;

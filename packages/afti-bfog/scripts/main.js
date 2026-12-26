@@ -55,7 +55,7 @@ const saveMemory = foundry.utils.debounce(async () => {
   dirty = false;
   const key = `flags.${MODULE_ID}.seen.${canvas.scene.id}`;
   try {
-    await game.user.update({ [key]: foundry.data.operators.ForcedReplacement.create(foundry.utils.deepClone(memory)) });
+    await game.user.update(AFTI.core.compat.replace(key, foundry.utils.deepClone(memory)));
   } catch (err) {
     // Si el usuario no puede escribir sus flags, la memoria se queda en esta sesión.
     AFTI.core.log(MODULE_ID, "no se pudo guardar la memoria", err);
@@ -175,7 +175,7 @@ async function forget(user = game.user, scene = canvas.scene) {
   const id = scene?.id ?? scene ?? null;
   const key = `flags.${MODULE_ID}.seen${id ? `.${id}` : ""}`;
   if (user.isSelf) forgetHere(id);
-  if (foundry.utils.hasProperty(user, key)) await user.update({ [key]: new foundry.data.operators.ForcedDeletion() });
+  if (foundry.utils.hasProperty(user, key)) await user.update(AFTI.core.compat.remove(key));
   if (!user.isSelf) AFTI.core.broadcast(`${MODULE_ID}.forget`, { user: user.id, scene: id }, { local: false });
 }
 
@@ -198,6 +198,8 @@ function onResetFog({ sceneId }) {
 
 const FOG = () => CONST.FOG_EXPLORATION_MODES ?? { DISABLED: 0, INDIVIDUAL: 1, SHARED: 2 };
 const fogMode = scene => scene?.fog?.mode ?? (scene?.fog?.exploration === false ? FOG().DISABLED : FOG().INDIVIDUAL);
+/** La 13 no tiene niebla compartida: solo guarda si se explora o no. */
+const fogData = mode => (CONST.FOG_EXPLORATION_MODES ? { "fog.mode": mode } : { "fog.exploration": mode !== FOG().DISABLED });
 
 /**
  * Lista de avisos para la escena: `{id, level: "danger"|"warn"|"info", text, fix?}`.
@@ -208,7 +210,7 @@ function diagnose(scene = canvas.scene) {
   if (!scene) return out;
   const add = (id, level, data = {}, fix = null) => out.push({ id, level, text: L(`AFTI.BFOG.Diag.${id}`, data), fix });
   if (!scene.tokenVision) add("vision", "danger", {}, () => scene.update({ tokenVision: true }));
-  if (fogMode(scene) === FOG().DISABLED) add("exploration", "warn", {}, () => scene.update({ "fog.mode": FOG().INDIVIDUAL }));
+  if (fogMode(scene) === FOG().DISABLED) add("exploration", "warn", {}, () => scene.update(fogData(FOG().INDIVIDUAL)));
   // Con la regla de la noche de W.Light, la luz global es solo la del día.
   if (scene.environment?.globalLight?.enabled && !AFTI.wlight?.night?.applies(scene)) add("globalLight", "info", {}, () => scene.update({ "environment.globalLight.enabled": false }));
   if (scene === canvas.scene && canvas.ready) {
@@ -277,7 +279,7 @@ class FogConfig extends HandlebarsApplicationMixin(ApplicationV2) {
     const mode = fogMode(this.scene);
     return {
       cfg: sceneConfig(this.scene), tokenVision: this.scene.tokenVision,
-      fogModes: Object.entries(FOG()).map(([k, v]) => ({ value: v, label: L(`AFTI.BFOG.FogModes.${k}`), selected: v === mode }))
+      fogModes: Object.entries(FOG()).filter(([k]) => k !== "SHARED" || CONST.FOG_EXPLORATION_MODES).map(([k, v]) => ({ value: v, label: L(`AFTI.BFOG.FogModes.${k}`), selected: v === mode }))
     };
   }
   _onRender() {
@@ -295,7 +297,7 @@ class FogConfig extends HandlebarsApplicationMixin(ApplicationV2) {
         exploredBrightness: Math.clamp(Number(d.exploredBrightness), 0, 1)
       },
       tokenVision: !!d.tokenVision,
-      "fog.mode": Number(d.fogMode ?? FOG().INDIVIDUAL)
+      ...fogData(Number(d.fogMode ?? FOG().INDIVIDUAL))
     });
   }
 }

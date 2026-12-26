@@ -4,7 +4,7 @@
   "description": "Semáforo de seguridad para que cada jugador diga al GM cómo está, y votaciones de grupo.",
   "version": "1.0.0",
   "compatibility": {
-    "minimum": "14",
+    "minimum": "13.351",
     "verified": "14.367"
   },
   "authors": [
@@ -35,20 +35,20 @@
       {
         "id": "afti-core",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-core.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-core.json"
       }
     ],
     "recommends": [
       {
         "id": "afti-wcontrol",
         "type": "module",
-        "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-wcontrol.json"
+        "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-wcontrol.json"
       }
     ]
   },
-  "url": "https://github.com/LiraOL/foundry-afti",
-  "manifest": "https://github.com/LiraOL/foundry-afti/releases/latest/download/afti-safety.json",
-  "download": "https://github.com/LiraOL/foundry-afti/releases/download/v1.0.0/afti-safety.zip",
+  "url": "https://github.com/LiraOL/foundry-afti-v13",
+  "manifest": "https://github.com/LiraOL/foundry-afti-v13/releases/latest/download/afti-safety.json",
+  "download": "https://github.com/LiraOL/foundry-afti-v13/releases/download/v1.0.0/afti-safety.zip",
   "flags": {
     "afti": {
       "key": "safety",

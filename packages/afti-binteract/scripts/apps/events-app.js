@@ -69,7 +69,7 @@ async function remove(doc) {
   const text = L(kindOf(doc) === "zone" ? "AFTI.BINTERACT.DeleteZone" : "AFTI.BINTERACT.DeleteEvent", { name: AFTI.core.utils.escape(label) });
   if (!(await AFTI.core.utils.confirm(L("AFTI.CORE.Delete"), text))) return;
   if (kindOf(doc) === "door") return D.remove(doc);
-  if (kindOf(doc) === "tile") return doc.update({ [`flags.${I.MODULE_ID}`]: new foundry.data.operators.ForcedDeletion() });
+  if (kindOf(doc) === "tile") return doc.update(AFTI.core.compat.remove(`flags.${I.MODULE_ID}`));
   return Z.remove(doc);
 }
 

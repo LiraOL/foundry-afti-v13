@@ -325,11 +325,12 @@ const floorOf = doc => doc.parent?.levels?.get(doc._source.level)?.elevation.bas
 
 /**
  * ¿Puede subir (1) o bajar (-1) una casilla? Lo paran los techos y los suelos (las superficies de Foundry), y al bajar,
- * el suelo del nivel. La altura del nivel no cuenta: en un exterior no hay techo.
+ * el suelo del nivel. La altura del nivel no cuenta: en un exterior no hay techo. Foundry 13 no tiene superficies.
  */
 function canRise(token, dz) {
   const doc = token.document, src = doc._source, { x, y, elevation, width, height, depth, shape } = src;
   if (dz < 0 && elevation <= floorOf(doc) + 1e-6) return false;
+  if (!doc.parent.testSurfaceCollision) return true;
   try {
     const to = doc.getMovementOrigin({ x, y, width, height, depth, shape, elevation: elevation + dz * canvas.grid.distance });
     return !doc.parent.testSurfaceCollision(doc.getMovementOrigin(src), to, { type: "move", level: src.level });

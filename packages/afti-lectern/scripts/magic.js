@@ -49,7 +49,7 @@ export async function onUseActivity(activity) {
   const duration = activity.duration?.getEffectData?.() ?? {};
   await actor.createEmbeddedDocuments("ActiveEffect", [{
     name: item.name, img: item.img, origin: item.uuid, transfer: false,
-    duration: foundry.utils.isEmpty(duration) ? { value: 600, units: "seconds" } : duration,
+    duration: foundry.utils.isEmpty(duration) ? AFTI.core.compat.lasting(600) : duration,
     description: `<p>${L("AFTI.LECTERN.MagicSight")}</p>`, flags: { [MODULE_ID]: { magicSight: true } }
   }]);
 }

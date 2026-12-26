@@ -3,13 +3,14 @@
  * sin Polyglot, todo se entiende.
  */
 const poly = () => game.polyglot;
+const provider = () => poly()?.provider ?? poly()?.languageProvider;        // el segundo nombre es el de Polyglot para Foundry 13
 const talk = () => (AFTI.core.has("afti-talkto") ? AFTI.talkto?.languages : null);
 
-export const active = () => !!(game.modules.get("polyglot")?.active && poly()?.provider?.languages);
+export const active = () => !!(game.modules.get("polyglot")?.active && provider()?.languages);
 
 const special = () => ["omniglot", "comprehendLanguages", "truespeech"].map(k => { try { return poly()[k]; } catch { return ""; } }).filter(Boolean);
-const all = () => Object.keys(poly().provider.languages).filter(l => !special().includes(l));
-export const label = id => poly()?.provider?.languages?.[id]?.label || String(id ?? "").capitalize();
+const all = () => Object.keys(provider().languages).filter(l => !special().includes(l));
+export const label = id => provider()?.languages?.[id]?.label || String(id ?? "").capitalize();
 
 export function known(actor) {
   if (!active() || !actor) return new Set();

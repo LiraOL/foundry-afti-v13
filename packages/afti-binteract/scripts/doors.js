@@ -23,7 +23,7 @@ export function dataOf(wall) {
 
 export const list = (scene = canvas.scene) => (scene?.walls ?? []).filter(w => w.door > 0 && dataOf(w));
 export const save = (wall, data) => wall.update({ [`flags.${MODULE_ID}.door`]: data });
-export const remove = wall => wall.update({ [`flags.${MODULE_ID}.door`]: new foundry.data.operators.ForcedDeletion() });
+export const remove = wall => wall.update(AFTI.core.compat.remove(`flags.${MODULE_ID}.door`));
 
 export function centerOf(wall) {
   const [x0, y0, x1, y1] = wall.c;

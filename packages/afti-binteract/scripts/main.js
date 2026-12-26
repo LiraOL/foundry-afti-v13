@@ -302,8 +302,9 @@ Hooks.on("canvasTearDown", () => { markers?.destroy({ children: true }); markers
 Hooks.on("refreshTile", onRefreshTile);
 for (const h of ["updateRegionBehavior", "createRegionBehavior", "deleteRegionBehavior", "createRegion", "updateRegion", "deleteRegion", "updateWall", "deleteWall"]) Hooks.on(h, () => drawMarkersSoon());
 Hooks.on("updateTile", (doc, changed) => {
-  if (foundry.utils.hasProperty(changed, `flags.${MODULE_ID}`)) doc.object?.renderFlags.set({ refresh: true });
-  if (I.dataOf(doc) || foundry.utils.hasProperty(changed, `flags.${MODULE_ID}`)) drawMarkersSoon();
+  const mine = AFTI.core.compat.touched(changed, `flags.${MODULE_ID}`);
+  if (mine) doc.object?.renderFlags.set({ refresh: true });
+  if (mine || I.dataOf(doc)) drawMarkersSoon();
 });
 for (const h of ["createTile", "deleteTile"]) Hooks.on(h, doc => { if (I.dataOf(doc)) drawMarkersSoon(); });
 

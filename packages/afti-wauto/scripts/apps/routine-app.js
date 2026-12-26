@@ -338,7 +338,7 @@ export class RoutineApp extends ApplicationV2 {
     const ok = await AFTI.core.utils.confirm(L("AFTI.WAUTO.RemoveRoutine"), L("AFTI.WAUTO.RemoveConfirm", { name: this.doc.name }));
     if (!ok) return;
     A.dropRun(this.doc);
-    await this.doc.update({ [`flags.${A.MODULE_ID}.routine`]: new foundry.data.operators.ForcedDeletion() }, A.stamp());
+    await this.doc.update(AFTI.core.compat.remove(`flags.${A.MODULE_ID}.routine`), A.stamp());
     this.close();
   }
 }

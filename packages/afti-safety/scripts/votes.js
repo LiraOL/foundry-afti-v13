@@ -48,8 +48,8 @@ export function registerQueries() {
   });
   AFTI.core.registerQuery(`${MODULE_ID}.cast`, withVote((message, vote, { option }, user) => {
     if (!Number.isInteger(option) || !vote.options[option]) return;
-    const value = vote.votes[user.id] === option ? new foundry.data.operators.ForcedDeletion() : option;
-    return message.update({ [`flags.${MODULE_ID}.vote.votes.${user.id}`]: value }, stamp());
+    const path = `flags.${MODULE_ID}.vote.votes.${user.id}`;
+    return message.update(vote.votes[user.id] === option ? AFTI.core.compat.remove(path) : { [path]: option }, stamp());
   }));
   AFTI.core.registerQuery(`${MODULE_ID}.close`, withVote((message, vote, data, user) =>
     canClose(vote, user) && message.update({ [`flags.${MODULE_ID}.vote.closed`]: true }, stamp())));

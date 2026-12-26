@@ -6,7 +6,7 @@ const open = new Map();        // id de sección -> ventana
 
 /**
  * Una sección de W.Control fuera del panel: en una ventana del sistema, que se puede llevar a otro monitor,
- * o en una ventana normal dentro de Foundry si se vuelve a acoplar.
+ * o en una ventana normal dentro de Foundry si se vuelve a acoplar (y siempre en la 13, que no sabe sacarlas).
  */
 export class SectionWindow extends ApplicationV2 {
   constructor(sectionId) {
@@ -35,7 +35,7 @@ export class SectionWindow extends ApplicationV2 {
     open.set(id, app);
     await app.render({ force: true });
     Hooks.callAll("afti.wcontrol.windows");
-    if (detach) {
+    if (detach && app.detachWindow) {
       try { await app.detachWindow(); }          // si el navegador bloquea las ventanas, se queda dentro de Foundry
       catch (err) { console.warn("AFTI | W.Control", err); }
     }
